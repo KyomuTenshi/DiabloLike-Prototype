@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &8762599792283843991
+--- !u!1 &9134503144470302708
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,22 +8,22 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 4582750314841992728}
-  - component: {fileID: 2584327219800219584}
+  - component: {fileID: 5088909581886969700}
+  - component: {fileID: 3340926461826172986}
   m_Layer: 0
-  m_Name: Input Manager
+  m_Name: World Utility Manager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4582750314841992728
+--- !u!4 &5088909581886969700
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8762599792283843991}
+  m_GameObject: {fileID: 9134503144470302708}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -32,20 +32,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2584327219800219584
+--- !u!114 &3340926461826172986
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8762599792283843991}
+  m_GameObject: {fileID: 9134503144470302708}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 501a0bc7632054b14b56bc9c1863f788, type: 3}
+  m_Script: {fileID: 11500000, guid: 3ce4abb981346437f8c9dc27b33b59a7, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DiabloLike.Core.InputManager
-  player: {fileID: 0}
-  leftClick: 0
-  movementPosition: {x: 0, y: 0, z: 0}
-  enableWASDMovement: 1
-  movementInput: {x: 0, y: 0}
+  m_EditorClassIdentifier: Assembly-CSharp::DiabloLike.Core.WorldUtilityManager
+  characterLayers:
+    serializedVersion: 2
+    m_Bits: 64

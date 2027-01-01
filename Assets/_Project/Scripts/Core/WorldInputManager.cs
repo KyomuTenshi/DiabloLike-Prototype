@@ -5,18 +5,15 @@ using UnityEngine.SceneManagement;
 
 namespace DiabloLike.Core
 {
-    public class InputManager : MonoBehaviour
+    public class WorldInputManager : MonoBehaviour
     {
-        public static InputManager instance;
+        public static WorldInputManager instance;
         private PlayerControls playerControls;
         public PlayerManager player;
 
         [Header("Inputs")]
         [SerializeField] private bool leftClick = false;
         [SerializeField] private bool holdLeftClick = false;
-
-        [Header("Movement Position")]
-        [SerializeField] private Vector3 movementPosition;
 
         [Header("WASD Input")]
         [SerializeField] private bool enableWASDMovement = true;
@@ -54,7 +51,7 @@ namespace DiabloLike.Core
         {
             Scene activeScene = SceneManager.GetActiveScene();
 
-            // Disable the Input Manager in the menu scene, enable it in every other scene.
+            // Disable the World Input Manager in the menu scene, enable it in every other scene.
             gameObject.SetActive(activeScene.buildIndex != WorldSaveGameManager.Instance.MenuSceneIndex);
         }
 
@@ -106,15 +103,8 @@ namespace DiabloLike.Core
             if (player == null)
                 return;
 
-            // If there is a monster, attack it.
-            // If there is an interactable, interact with it.
-            // If there is nothing, attempt to move to the position.
-            Ray ray = Camera.main.ScreenPointToRay(Mouse.current.position.ReadValue());
-
-            if (Physics.Raycast(ray, out RaycastHit hit, Mathf.Infinity))
-                movementPosition = hit.point;
-
-            player.playerLocomotionManager.MovePlayerToPosition(movementPosition);
+            // The skill decides what the click means: attack a target, or move to the clicked position.
+            player.playerCombatManager.primarySkill.AttemptToPerformSkill(player);
         }
 
         private void HandleWASDMovement()
@@ -166,11 +156,11 @@ namespace DiabloLike.Core
         // A sphere to visualize where we clicked.
         private void OnDrawGizmos()
         {
-            if (movementPosition == Vector3.zero)
+            if (player == null || player.playerLocomotionManager.movementPosition == Vector3.zero)
                 return;
 
             Gizmos.color = Color.red;
-            Gizmos.DrawSphere(movementPosition, 0.2f);
+            Gizmos.DrawSphere(player.playerLocomotionManager.movementPosition, 0.2f);
         }
     }
 }

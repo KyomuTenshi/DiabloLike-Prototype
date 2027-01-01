@@ -7,6 +7,7 @@ namespace DiabloLike.Gameplay
     {
         [HideInInspector] public PlayerLocomotionManager playerLocomotionManager;
         [HideInInspector] public PlayerNetworkManager playerNetworkManager;
+        [HideInInspector] public PlayerCombatManager playerCombatManager;
 
         protected override void Awake()
         {
@@ -16,6 +17,7 @@ namespace DiabloLike.Gameplay
 
             playerLocomotionManager = GetComponent<PlayerLocomotionManager>();
             playerNetworkManager = GetComponent<PlayerNetworkManager>();
+            playerCombatManager = GetComponent<PlayerCombatManager>();
         }
 
         protected override void Update()
@@ -23,7 +25,10 @@ namespace DiabloLike.Gameplay
             base.Update();
 
             if (IsOwner)
+            {
                 playerLocomotionManager.HandleMovement();
+                playerCombatManager.CheckForTarget();
+            }
 
             SyncNetworkPositionAndRotation();
         }
@@ -35,7 +40,7 @@ namespace DiabloLike.Gameplay
             // When this object spawns, if it is our player (not another player in our world), give it to the Input Manager.
             if (IsOwner)
             {
-                InputManager.instance.player = this;
+                WorldInputManager.instance.player = this;
             }
         }
     }

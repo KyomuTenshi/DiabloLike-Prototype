@@ -13,8 +13,8 @@ namespace DiabloLike.Gameplay
 
         private void Awake()
         {
-            if (InputManager.instance != null)
-                player = InputManager.instance.player;
+            if (WorldInputManager.instance != null)
+                player = WorldInputManager.instance.player;
         }
 
         // Why LateUpdate? The player moves in Update. This lets the camera read the final position

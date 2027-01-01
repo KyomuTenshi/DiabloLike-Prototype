@@ -8,9 +8,17 @@ namespace DiabloLike.Gameplay
         public override void AttemptToPerformSkill(CharacterManager characterPerformingSkill)
         {
             // 0. If there is no target, simply walk to the clicked area.
+            if (characterPerformingSkill.characterCombatManager.currentTarget == null)
+            {
+                AttemptToMoveToPosition(characterPerformingSkill);
+                return;
+            }
+
             // 1. Check whether we are close enough to the target.
             // 2. If we are not, move to the target.
             // 3. If we are, play the attack animation.
+            characterPerformingSkill.characterCombatManager.AttemptToMoveToTargetPositionAndAttack(
+                characterPerformingSkill.characterCombatManager.currentTarget);
         }
 
         public override void SuccessfullyPerformSkill(CharacterManager characterPerformingSkill)

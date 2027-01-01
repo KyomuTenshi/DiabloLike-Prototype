@@ -7,17 +7,21 @@ namespace DiabloLike.Gameplay
     // Base class for every character in the game, players and A.I alike.
     public class CharacterManager : NetworkBehaviour
     {
+        [HideInInspector] public CapsuleCollider characterCollider;
         [HideInInspector] public NavMeshAgent navMeshAgent;
         [HideInInspector] public Animator animator;
 
         [HideInInspector] public CharacterNetworkManager characterNetworkManager;
+        [HideInInspector] public CharacterCombatManager characterCombatManager;
 
         protected virtual void Awake()
         {
             navMeshAgent = GetComponentInChildren<NavMeshAgent>();
             animator = GetComponent<Animator>();
+            characterCollider = GetComponent<CapsuleCollider>();
 
             characterNetworkManager = GetComponent<CharacterNetworkManager>();
+            characterCombatManager = GetComponent<CharacterCombatManager>();
         }
 
         protected virtual void Update()

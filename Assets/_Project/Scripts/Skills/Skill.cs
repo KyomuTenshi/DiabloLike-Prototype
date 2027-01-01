@@ -1,4 +1,6 @@
+using DiabloLike.Core;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace DiabloLike.Gameplay
 {
@@ -30,6 +32,27 @@ namespace DiabloLike.Gameplay
         {
             // Weapon and mana requirements will be checked here.
             return true;
+        }
+
+        public virtual void AttemptToMoveToPosition(CharacterManager characterPerformingSkill)
+        {
+            if (!characterPerformingSkill.IsOwner)
+                return;
+
+            PlayerManager playerPerformingSkill = characterPerformingSkill as PlayerManager;
+
+            if (playerPerformingSkill == null)
+                return;
+
+            Ray ray = Camera.main.ScreenPointToRay(Mouse.current.position.ReadValue());
+
+            // Character colliders are skipped, so a click next to a character still lands on the ground.
+            int walkableLayers = ~WorldUtilityManager.instance.GetCharacterLayers().value;
+
+            if (Physics.Raycast(ray, out RaycastHit hit, Mathf.Infinity, walkableLayers))
+                playerPerformingSkill.playerLocomotionManager.movementPosition = hit.point;
+
+            playerPerformingSkill.playerLocomotionManager.MovePlayerToPosition(playerPerformingSkill.playerLocomotionManager.movementPosition);
         }
     }
 }

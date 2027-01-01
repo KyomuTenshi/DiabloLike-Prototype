@@ -69,6 +69,7 @@ GameObject:
   - component: {fileID: 3436396792013084743}
   - component: {fileID: 5103505014231141018}
   - component: {fileID: 6640319830075557168}
+  - component: {fileID: 7158216639281713568}
   m_Layer: 6
   m_Name: Player
   m_TagString: Untagged
@@ -159,11 +160,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DiabloLike.Gameplay.PlayerManager
   ShowTopMostFoldoutHeaderGroup: 1
+  characterCollider: {fileID: 0}
   navMeshAgent: {fileID: 0}
   animator: {fileID: 0}
   characterNetworkManager: {fileID: 0}
+  characterCombatManager: {fileID: 0}
   playerLocomotionManager: {fileID: 0}
   playerNetworkManager: {fileID: 0}
+  playerCombatManager: {fileID: 0}
 --- !u!114 &3436396792013084743
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -177,6 +181,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DiabloLike.Gameplay.PlayerLocomotionManager
   rotationSpeed: 360
+  movementPosition: {x: 0, y: 0, z: 0}
 --- !u!114 &5103505014231141018
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -232,6 +237,29 @@ MonoBehaviour:
   primarySkill: {fileID: 11400000, guid: 2d9f4072fe0ad419cba65780e00db318, type: 2}
   secondarySkill: {fileID: 11400000, guid: 2d9f4072fe0ad419cba65780e00db318, type: 2}
   currentTarget: {fileID: 0}
+--- !u!136 &7158216639281713568
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1089205742591143772}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.5
+  m_Height: 2
+  m_Direction: 1
+  m_Center: {x: 0, y: 1, z: 0}
 --- !u!1001 &2275851321321404960
 PrefabInstance:
   m_ObjectHideFlags: 0

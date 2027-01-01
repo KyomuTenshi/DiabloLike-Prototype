@@ -67,6 +67,7 @@ GameObject:
   - component: {fileID: 838810713066183873}
   - component: {fileID: 6946601583338162998}
   - component: {fileID: 960598995558331792}
+  - component: {fileID: 5051716124055206784}
   m_Layer: 6
   m_Name: A.I
   m_TagString: Untagged
@@ -157,9 +158,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DiabloLike.Gameplay.AICharacterManager
   ShowTopMostFoldoutHeaderGroup: 1
+  characterCollider: {fileID: 0}
   navMeshAgent: {fileID: 0}
   animator: {fileID: 0}
   characterNetworkManager: {fileID: 0}
+  characterCombatManager: {fileID: 0}
 --- !u!114 &960598995558331792
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -200,6 +203,29 @@ MonoBehaviour:
       MinSecondsBetweenUpdates: 0
       MaxSecondsBetweenUpdates: 0
     m_InternalValue: 0
+--- !u!136 &5051716124055206784
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1089205742591143772}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.5
+  m_Height: 2
+  m_Direction: 1
+  m_Center: {x: 0, y: 1, z: 0}
 --- !u!1001 &2275851321321404960
 PrefabInstance:
   m_ObjectHideFlags: 0

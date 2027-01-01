@@ -9,6 +9,9 @@ namespace DiabloLike.Gameplay
         private Coroutine hasReachedDestinationCoroutine;
         [SerializeField] private float rotationSpeed = 360f;
 
+        [Header("Movement Position")]
+        public Vector3 movementPosition;
+
         private void Awake()
         {
             player = GetComponent<PlayerManager>();
