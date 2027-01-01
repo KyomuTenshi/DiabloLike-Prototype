@@ -73,3 +73,17 @@ crashlytics-build.properties
 # Temporary auto-generated Android Assets
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
 /[Aa]ssets/[Ss]treamingAssets/aa/*
+
+# Third-party assets: licensed separately, never commit them
+/[Aa]ssets/[Tt]hird[Pp]arty/
+/[Aa]ssets/[Tt]hird[Pp]arty.meta
+
+# Local files
+.DS_Store
+*.slnx
+/[Aa]ssets/_Recovery/
+/[Aa]ssets/_Recovery.meta
+
+# Fire textures copied or composed from Assets/Thirdparty (Kenney Particle Pack, CC0)
+/[Aa]ssets/_Project/Art/VFX/T_*.png
+/[Aa]ssets/_Project/Art/VFX/T_*.png.meta
