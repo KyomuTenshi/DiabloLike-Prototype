@@ -8,24 +8,62 @@ namespace DiabloLike.Gameplay
     public class PlayerManager : NetworkBehaviour
     {
         [HideInInspector] public NavMeshAgent navMeshAgent;
+        [HideInInspector] public Animator animator;
         [HideInInspector] public PlayerLocomotionManager playerLocomotionManager;
+        [HideInInspector] public PlayerNetworkManager playerNetworkManager;
 
         private void Awake()
         {
-            // The player is spawned by NetworkManager in the menu and must survive the world load.
             DontDestroyOnLoad(gameObject);
 
             navMeshAgent = GetComponentInChildren<NavMeshAgent>();
+            animator = GetComponent<Animator>();
             playerLocomotionManager = GetComponent<PlayerLocomotionManager>();
+            playerNetworkManager = GetComponent<PlayerNetworkManager>();
+        }
+
+        private void Update()
+        {
+            if (IsOwner)
+            {
+                playerLocomotionManager.HandleMovement();
+
+                playerNetworkManager.networkPosition.Value = transform.position;
+                playerNetworkManager.networkRotation.Value = transform.rotation;
+            }
+            else
+            {
+                transform.position = Vector3.SmoothDamp(
+                    transform.position,
+                    playerNetworkManager.networkPosition.Value,
+                    ref playerNetworkManager.networkPositionVelocity,
+                    playerNetworkManager.networkSmoothTime);
+
+                transform.rotation = Quaternion.Slerp(
+                    transform.rotation,
+                    playerNetworkManager.networkRotation.Value,
+                    Time.deltaTime / playerNetworkManager.networkSmoothTime);
+            }
         }
 
         public override void OnNetworkSpawn()
         {
             base.OnNetworkSpawn();
 
-            // Only our own player (not another player in our world) is driven by the Input Manager.
+            // When this object spawns, if it is our player (not another player in our world), give it to the Input Manager.
             if (IsOwner)
+            {
                 InputManager.instance.player = this;
+            }
+
+            playerNetworkManager.isMoving.OnValueChanged += playerNetworkManager.OnIsMovingChanged;
+        }
+
+        public override void OnNetworkDespawn()
+        {
+            base.OnNetworkDespawn();
+
+            playerNetworkManager.isMoving.OnValueChanged -= playerNetworkManager.OnIsMovingChanged;
         }
     }
 }
