@@ -14,6 +14,7 @@ namespace DiabloLike.Gameplay
         [HideInInspector] public CharacterNetworkManager characterNetworkManager;
         [HideInInspector] public CharacterCombatManager characterCombatManager;
         [HideInInspector] public CharacterAnimatorManager characterAnimatorManager;
+        [HideInInspector] public CharacterInventoryManager characterInventoryManager;
 
         [Header("Flags")]
         public bool isPerformingAction = false;
@@ -27,6 +28,7 @@ namespace DiabloLike.Gameplay
             characterNetworkManager = GetComponent<CharacterNetworkManager>();
             characterCombatManager = GetComponent<CharacterCombatManager>();
             characterAnimatorManager = GetComponent<CharacterAnimatorManager>();
+            characterInventoryManager = GetComponent<CharacterInventoryManager>();
         }
 
         protected virtual void Update()

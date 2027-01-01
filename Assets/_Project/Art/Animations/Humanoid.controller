@@ -27,6 +27,19 @@ AnimatorState:
   m_MirrorParameter: 
   m_CycleOffsetParameter: 
   m_TimeParameter: 
+--- !u!114 &-6995218129966934637
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 60c52db219e9e432fb0ea4c7f80488d3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DiabloLike.Gameplay.ApplyMeleeDamageBehaviour
+  hitTime: 0.3
 --- !u!1102 &-6990876272461714278
 AnimatorState:
   serializedVersion: 6
@@ -91,7 +104,8 @@ AnimatorState:
   m_CycleOffset: 0
   m_Transitions:
   - {fileID: 1977167583025917643}
-  m_StateMachineBehaviours: []
+  m_StateMachineBehaviours:
+  - {fileID: -6995218129966934637}
   m_Position: {x: 50, y: 50, z: 0}
   m_IKOnFeet: 0
   m_WriteDefaultValues: 1
