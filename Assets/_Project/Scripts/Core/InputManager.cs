@@ -13,6 +13,7 @@ namespace DiabloLike.Core
 
         [Header("Inputs")]
         [SerializeField] private bool leftClick = false;
+        [SerializeField] private bool holdLeftClick = false;
 
         [Header("Movement Position")]
         [SerializeField] private Vector3 movementPosition;
@@ -66,6 +67,9 @@ namespace DiabloLike.Core
                 // MOUSE INPUTS
                 playerControls.Player.LeftClick.performed += i => leftClick = true;
 
+                playerControls.Player.HoldLeftClick.performed += i => holdLeftClick = true;
+                playerControls.Player.HoldLeftClick.canceled += i => HandleCancelHoldLeftClick();
+
                 // WASD
                 playerControls.Player.WASD.performed += i => movementInput = i.ReadValue<Vector2>();
             }
@@ -94,7 +98,7 @@ namespace DiabloLike.Core
 
         private void HandleLeftClickAction()
         {
-            if (!leftClick)
+            if (!leftClick && !holdLeftClick)
                 return;
 
             leftClick = false;
@@ -145,6 +149,18 @@ namespace DiabloLike.Core
             Vector3 moveDirection = (camerasForwardDirection * movementInput.y) + (camerasRightDirection * movementInput.x);
 
             player.playerLocomotionManager.MovePlayerToPosition(player.transform.position + moveDirection);
+        }
+
+        private void HandleCancelHoldLeftClick()
+        {
+            // If we were holding the click, cancel our movement (a single click still finishes its path).
+            if (!holdLeftClick)
+                return;
+
+            holdLeftClick = false;
+
+            if (player != null)
+                player.playerLocomotionManager.MovePlayerToPosition(player.transform.position);
         }
 
         // A sphere to visualize where we clicked.

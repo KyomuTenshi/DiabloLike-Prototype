@@ -17,6 +17,16 @@
                     "priority": 0
                 },
                 {
+                    "name": "Hold Left Click",
+                    "type": "Button",
+                    "id": "d899b6e0-36d9-47ce-a42e-a330118ee55d",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "Hold",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
                     "name": "WASD",
                     "type": "PassThrough",
                     "id": "50363292-dd77-4472-a0fb-ac8cf2fee2aa",
@@ -36,6 +46,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "Left Click",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "55b5c2b6-b77f-4e35-8225-d5ec42903a02",
+                    "path": "<Mouse>/leftButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Hold Left Click",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
