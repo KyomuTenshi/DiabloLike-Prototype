@@ -8,7 +8,10 @@ namespace DiabloLike.Core
         public static WorldSaveGameManager Instance { get; private set; }
 
         [Header("World Index")]
+        [SerializeField] private int menuSceneIndex = 0;
         [SerializeField] private int worldSceneIndex = 1;
+
+        public int MenuSceneIndex => menuSceneIndex;
 
         private void Awake()
         {
