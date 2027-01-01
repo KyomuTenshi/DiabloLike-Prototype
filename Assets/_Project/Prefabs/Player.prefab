@@ -72,6 +72,7 @@ GameObject:
   - component: {fileID: 7158216639281713568}
   - component: {fileID: 3067645908325795120}
   - component: {fileID: 4302826303187196043}
+  - component: {fileID: 1364344430702831177}
   m_Layer: 6
   m_Name: Player
   m_TagString: Untagged
@@ -295,6 +296,19 @@ MonoBehaviour:
   mainWeaponInstantiationLocation: {fileID: 6081218093223693881}
   offWeapon: {fileID: 0}
   offWeaponInstantiationLocation: {fileID: 5533136196681404081}
+--- !u!114 &1364344430702831177
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1089205742591143772}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33fd0d384f2334ab697d1a87de70ab79, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DiabloLike.Gameplay.CharacterEffectsManager
+  applyEffect: 0
 --- !u!1001 &2275851321321404960
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -622,10 +636,7 @@ PrefabInstance:
     m_RemovedComponents:
     - {fileID: 5866666021909216657, guid: 76006afc90ad44ae8a44ac9a1d40487c, type: 3}
     m_RemovedGameObjects: []
-    m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: 5472332158908625945, guid: 76006afc90ad44ae8a44ac9a1d40487c, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 3335714064882903920}
+    m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 76006afc90ad44ae8a44ac9a1d40487c, type: 3}
 --- !u!4 &1738332030276099531 stripped
@@ -642,66 +653,4 @@ Transform:
 Transform:
   m_CorrespondingSourceObject: {fileID: 5472332158908625945, guid: 76006afc90ad44ae8a44ac9a1d40487c, type: 3}
   m_PrefabInstance: {fileID: 2275851321321404960}
-  m_PrefabAsset: {fileID: 0}
---- !u!1001 &2290437689410638935
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 6081218093223693881}
-    m_Modifications:
-    - target: {fileID: 3567856639063260967, guid: 3efef4aa298564905909bb8165d46668, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3567856639063260967, guid: 3efef4aa298564905909bb8165d46668, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3567856639063260967, guid: 3efef4aa298564905909bb8165d46668, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3567856639063260967, guid: 3efef4aa298564905909bb8165d46668, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3567856639063260967, guid: 3efef4aa298564905909bb8165d46668, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3567856639063260967, guid: 3efef4aa298564905909bb8165d46668, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3567856639063260967, guid: 3efef4aa298564905909bb8165d46668, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3567856639063260967, guid: 3efef4aa298564905909bb8165d46668, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3567856639063260967, guid: 3efef4aa298564905909bb8165d46668, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3567856639063260967, guid: 3efef4aa298564905909bb8165d46668, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9166359112709108718, guid: 3efef4aa298564905909bb8165d46668, type: 3}
-      propertyPath: m_Name
-      value: Longsword
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 3efef4aa298564905909bb8165d46668, type: 3}
---- !u!4 &3335714064882903920 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 3567856639063260967, guid: 3efef4aa298564905909bb8165d46668, type: 3}
-  m_PrefabInstance: {fileID: 2290437689410638935}
   m_PrefabAsset: {fileID: 0}

@@ -21,6 +21,7 @@ MonoBehaviour:
   dexterityRequirement: 0
   maxSockets: 0
   durability: 100
+  weaponModel: {fileID: 9166359112709108718, guid: 3efef4aa298564905909bb8165d46668, type: 3}
   baseDamage: 10
   baseSpeed: 10
   addedRange: 1
