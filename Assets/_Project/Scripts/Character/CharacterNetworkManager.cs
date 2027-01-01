@@ -3,9 +3,9 @@ using UnityEngine;
 
 namespace DiabloLike.Gameplay
 {
-    public class PlayerNetworkManager : NetworkBehaviour
+    public class CharacterNetworkManager : NetworkBehaviour
     {
-        private PlayerManager player;
+        private CharacterManager character;
 
         [Header("Position")]
         public NetworkVariable<Vector3> networkPosition = new NetworkVariable<Vector3>(Vector3.zero, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
@@ -13,17 +13,22 @@ namespace DiabloLike.Gameplay
         public float networkSmoothTime = 0.1f;
         public Vector3 networkPositionVelocity;
 
+        [Header("Network Stats")]
+        public NetworkVariable<int> maxLife = new NetworkVariable<int>(100, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
+        public NetworkVariable<int> currentLife = new NetworkVariable<int>(100, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
+        // Optionally these stats could live in a separate CharacterStatsManager.
+
         [Header("Network Flags")]
         public NetworkVariable<bool> isMoving = new NetworkVariable<bool>(false, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
 
-        private void Awake()
+        protected virtual void Awake()
         {
-            player = GetComponent<PlayerManager>();
+            character = GetComponent<CharacterManager>();
         }
 
         public void OnIsMovingChanged(bool oldStatus, bool newStatus)
         {
-            player.animator.SetBool("isMoving", isMoving.Value);
+            character.animator.SetBool("isMoving", isMoving.Value);
         }
     }
 }
