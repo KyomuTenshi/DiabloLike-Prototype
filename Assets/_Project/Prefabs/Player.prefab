@@ -68,6 +68,7 @@ GameObject:
   - component: {fileID: 2014171074055868723}
   - component: {fileID: 3436396792013084743}
   - component: {fileID: 5103505014231141018}
+  - component: {fileID: 6640319830075557168}
   m_Layer: 6
   m_Name: Player
   m_TagString: Untagged
@@ -216,6 +217,21 @@ MonoBehaviour:
       MinSecondsBetweenUpdates: 0
       MaxSecondsBetweenUpdates: 0
     m_InternalValue: 0
+--- !u!114 &6640319830075557168
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1089205742591143772}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e942ec6f5e2a4ae1afa76dc9a27f0f7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DiabloLike.Gameplay.PlayerCombatManager
+  primarySkill: {fileID: 11400000, guid: 2d9f4072fe0ad419cba65780e00db318, type: 2}
+  secondarySkill: {fileID: 11400000, guid: 2d9f4072fe0ad419cba65780e00db318, type: 2}
+  currentTarget: {fileID: 0}
 --- !u!1001 &2275851321321404960
 PrefabInstance:
   m_ObjectHideFlags: 0
