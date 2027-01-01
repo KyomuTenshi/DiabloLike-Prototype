@@ -30,6 +30,12 @@ namespace DiabloLike.Gameplay
             yield return null;
         }
 
+        public void StopMoveAndAttackCoroutine()
+        {
+            if (moveToAttackTargetCoroutine != null)
+                StopCoroutine(moveToAttackTargetCoroutine);
+        }
+
         // The position at the edge of the target's collider that faces this character.
         // "Front" is relative to the attacker: when approaching a target from behind, its back is the front.
         public Vector3 GetAttackTargetFrontFacingPosition(CharacterManager attackTarget)
@@ -43,6 +49,32 @@ namespace DiabloLike.Gameplay
             Vector3 targetsDirection = (transform.position - attackTarget.transform.position).normalized;
             float stoppingDistance = attackTarget.characterCollider.radius + character.characterCollider.radius + minimumDistance;
             return attackTarget.transform.position + targetsDirection * stoppingDistance;
+        }
+
+        // The position at the front edge of this character's own collider, facing the target.
+        public Vector3 GetMyFrontFacingAttackPosition(CharacterManager attackTarget)
+        {
+            if (attackTarget == null)
+                return transform.position;
+
+            float minimumDistance = 0.1f;
+
+            Vector3 targetsDirection = (attackTarget.transform.position - transform.position).normalized;
+            float stoppingDistance = character.characterCollider.radius + minimumDistance;
+            return transform.position + targetsDirection * stoppingDistance;
+        }
+
+        private void OnDrawGizmos()
+        {
+            // Both positions need the character and collider references, which only exist in Play Mode.
+            if (character == null || currentTarget == null)
+                return;
+
+            Gizmos.color = Color.red;
+            Gizmos.DrawSphere(GetAttackTargetFrontFacingPosition(currentTarget), 0.2f);
+
+            Gizmos.color = Color.blue;
+            Gizmos.DrawSphere(GetMyFrontFacingAttackPosition(currentTarget), 0.2f);
         }
     }
 }

@@ -11,6 +11,8 @@ namespace DiabloLike.Gameplay
             if (characterPerformingSkill.characterCombatManager.currentTarget == null)
             {
                 AttemptToMoveToPosition(characterPerformingSkill);
+                // Cancel a previous attack approach, if one is still active.
+                characterPerformingSkill.characterCombatManager.StopMoveAndAttackCoroutine();
                 return;
             }
 

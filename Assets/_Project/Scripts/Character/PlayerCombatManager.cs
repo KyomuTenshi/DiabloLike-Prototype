@@ -7,6 +7,15 @@ namespace DiabloLike.Gameplay
 {
     public class PlayerCombatManager : CharacterCombatManager
     {
+        private PlayerManager player;
+
+        protected override void Awake()
+        {
+            base.Awake();
+
+            player = GetComponent<PlayerManager>();
+        }
+
         public override void AttemptToMoveToTargetPositionAndAttack(CharacterManager attackTarget)
         {
             if (moveToAttackTargetCoroutine != null)
@@ -17,8 +26,25 @@ namespace DiabloLike.Gameplay
 
         protected override IEnumerator MoveToAttackTargetCoroutine(CharacterManager attackTarget)
         {
-            // Walking into attack range comes next.
-            yield return null;
+            float minimumDistanceRequired = 1; // TODO: get this from the weapon being used.
+            float distanceFromTarget = Vector3.Distance(
+                GetMyFrontFacingAttackPosition(attackTarget), GetAttackTargetFrontFacingPosition(attackTarget));
+
+            // The second check ends the approach when the two colliders already overlap.
+            float touchingDistance = player.characterCollider.radius + attackTarget.characterCollider.radius;
+
+            while (distanceFromTarget > minimumDistanceRequired &&
+                   Vector3.Distance(transform.position, attackTarget.transform.position) > touchingDistance)
+            {
+                distanceFromTarget = Vector3.Distance(
+                    GetMyFrontFacingAttackPosition(attackTarget), GetAttackTargetFrontFacingPosition(attackTarget));
+                player.playerLocomotionManager.MovePlayerToPosition(attackTarget.transform.position);
+                yield return null;
+            }
+
+            // Attack
+            player.playerLocomotionManager.MovePlayerToPosition(transform.position);
+            player.playerAnimatorManager.PlayTargetActionAnimation("Test_Attack_01", 0.2f);
         }
 
         public void CheckForTarget()

@@ -126,6 +126,9 @@ namespace DiabloLike.Core
 
             isMovingWithWASD = true;
 
+            // Moving by keyboard takes over from an attack approach.
+            player.playerCombatManager.StopMoveAndAttackCoroutine();
+
             // Get the camera's facing direction, but take into account the isometric view.
             Vector3 camerasForwardDirection = Camera.main.transform.forward;
             camerasForwardDirection.y = 0;

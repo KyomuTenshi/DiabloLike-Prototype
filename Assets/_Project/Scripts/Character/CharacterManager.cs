@@ -13,6 +13,7 @@ namespace DiabloLike.Gameplay
 
         [HideInInspector] public CharacterNetworkManager characterNetworkManager;
         [HideInInspector] public CharacterCombatManager characterCombatManager;
+        [HideInInspector] public CharacterAnimatorManager characterAnimatorManager;
 
         protected virtual void Awake()
         {
@@ -22,6 +23,7 @@ namespace DiabloLike.Gameplay
 
             characterNetworkManager = GetComponent<CharacterNetworkManager>();
             characterCombatManager = GetComponent<CharacterCombatManager>();
+            characterAnimatorManager = GetComponent<CharacterAnimatorManager>();
         }
 
         protected virtual void Update()
