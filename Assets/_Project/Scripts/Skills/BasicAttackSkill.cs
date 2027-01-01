@@ -1,3 +1,4 @@
+using DiabloLike.Core;
 using UnityEngine;
 
 namespace DiabloLike.Gameplay
@@ -7,6 +8,18 @@ namespace DiabloLike.Gameplay
     {
         public override void AttemptToPerformSkill(CharacterManager characterPerformingSkill)
         {
+            if (characterPerformingSkill.isPerformingAction)
+                return;
+
+            // Holding shift attacks in place.
+            if (WorldInputManager.instance.shift)
+            {
+                characterPerformingSkill.characterCombatManager.StopMoveAndAttackCoroutine();
+                characterPerformingSkill.characterCombatManager.Attack(
+                    characterPerformingSkill.characterCombatManager.currentTarget);
+                return;
+            }
+
             // 0. If there is no target, simply walk to the clicked area.
             if (characterPerformingSkill.characterCombatManager.currentTarget == null)
             {

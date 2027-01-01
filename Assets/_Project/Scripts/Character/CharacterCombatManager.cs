@@ -11,10 +11,14 @@ namespace DiabloLike.Gameplay
         public Skill primarySkill;
         public Skill secondarySkill;
 
+        [Header("Tracking")]
+        public float attackTrackingSpeed = 25f; // How fast the character turns towards its target while attacking.
+
         [Header("Target")]
         public CharacterManager currentTarget; // The character you are currently mousing over.
 
         protected Coroutine moveToAttackTargetCoroutine;
+        protected Coroutine attackCoroutine;
 
         protected virtual void Awake()
         {
@@ -26,6 +30,19 @@ namespace DiabloLike.Gameplay
         }
 
         protected virtual IEnumerator MoveToAttackTargetCoroutine(CharacterManager attackTarget)
+        {
+            yield return null;
+        }
+
+        public virtual void Attack(CharacterManager attackTarget)
+        {
+            if (attackCoroutine != null)
+                StopCoroutine(attackCoroutine);
+
+            attackCoroutine = StartCoroutine(AttackCoroutine(attackTarget));
+        }
+
+        protected virtual IEnumerator AttackCoroutine(CharacterManager attackTarget)
         {
             yield return null;
         }

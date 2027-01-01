@@ -14,6 +14,7 @@ namespace DiabloLike.Core
         [Header("Inputs")]
         [SerializeField] private bool leftClick = false;
         [SerializeField] private bool holdLeftClick = false;
+        public bool shift = false;
 
         [Header("WASD Input")]
         [SerializeField] private bool enableWASDMovement = true;
@@ -67,6 +68,9 @@ namespace DiabloLike.Core
                 playerControls.Player.HoldLeftClick.performed += i => holdLeftClick = true;
                 playerControls.Player.HoldLeftClick.canceled += i => HandleCancelHoldLeftClick();
 
+                playerControls.Player.Shift.performed += i => shift = true;
+                playerControls.Player.Shift.canceled += i => shift = false;
+
                 // WASD
                 playerControls.Player.WASD.performed += i => movementInput = i.ReadValue<Vector2>();
             }
@@ -110,6 +114,10 @@ namespace DiabloLike.Core
         private void HandleWASDMovement()
         {
             if (!enableWASDMovement || player == null)
+                return;
+
+            // An action, such as an attack, cannot be interrupted by moving.
+            if (player.isPerformingAction)
                 return;
 
             // When the WASD keys are released, stop once. Doing it every frame would cancel every left click.

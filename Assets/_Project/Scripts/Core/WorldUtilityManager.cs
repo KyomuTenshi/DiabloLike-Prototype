@@ -8,6 +8,7 @@ namespace DiabloLike.Core
 
         [Header("Layers")]
         [SerializeField] private LayerMask characterLayers;
+        [SerializeField] private LayerMask enviroLayers;
 
         private void Awake()
         {
@@ -27,6 +28,11 @@ namespace DiabloLike.Core
         public LayerMask GetCharacterLayers()
         {
             return characterLayers;
+        }
+
+        public LayerMask GetEnviroLayers()
+        {
+            return enviroLayers;
         }
     }
 }

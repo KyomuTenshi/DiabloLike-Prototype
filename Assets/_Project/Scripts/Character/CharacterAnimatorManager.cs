@@ -13,12 +13,14 @@ namespace DiabloLike.Gameplay
 
         public void PlayTargetActionAnimation(string animationName, float crossFadeTime)
         {
+            if (!character.IsOwner)
+                return;
+
             // Animator.Play would snap to the animation instantly, cross fading blends into it.
             character.animator.CrossFade(animationName, crossFadeTime);
 
-            // TODO:
-            // 1. Play this animation through a server/client RPC, so all connected players see it.
-            // 2. Do not allow an action animation to start while another one is still playing.
+            // Play the animation on the other connected clients as well.
+            character.characterNetworkManager.PlayTargetActionAnimationServerRpc(animationName, crossFadeTime);
         }
     }
 }

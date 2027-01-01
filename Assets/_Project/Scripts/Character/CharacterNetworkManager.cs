@@ -30,5 +30,22 @@ namespace DiabloLike.Gameplay
         {
             character.animator.SetBool("isMoving", isMoving.Value);
         }
+
+        [ServerRpc]
+        public void PlayTargetActionAnimationServerRpc(string animationName, float crossFadeTime)
+        {
+            if (IsServer)
+                PlayTargetActionAnimationClientRpc(animationName, crossFadeTime);
+        }
+
+        [ClientRpc]
+        private void PlayTargetActionAnimationClientRpc(string animationName, float crossFadeTime)
+        {
+            // The owner already played the animation locally.
+            if (character.IsOwner)
+                return;
+
+            character.animator.CrossFade(animationName, crossFadeTime);
+        }
     }
 }

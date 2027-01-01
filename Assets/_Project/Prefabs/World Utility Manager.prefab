@@ -47,3 +47,6 @@ MonoBehaviour:
   characterLayers:
     serializedVersion: 2
     m_Bits: 64
+  enviroLayers:
+    serializedVersion: 2
+    m_Bits: 1

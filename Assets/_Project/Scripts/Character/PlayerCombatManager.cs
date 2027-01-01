@@ -42,9 +42,45 @@ namespace DiabloLike.Gameplay
                 yield return null;
             }
 
-            // Attack
+            Attack(attackTarget);
+        }
+
+        protected override IEnumerator AttackCoroutine(CharacterManager attackTarget)
+        {
+            player.isPerformingAction = true;
             player.playerLocomotionManager.MovePlayerToPosition(transform.position);
             player.playerAnimatorManager.PlayTargetActionAnimation("Test_Attack_01", 0.2f);
+
+            // Without a target (attacking in place), turn towards the mouse.
+            while (player.isPerformingAction && attackTarget == null)
+            {
+                Ray ray = Camera.main.ScreenPointToRay(Mouse.current.position.ReadValue());
+
+                if (Physics.Raycast(ray, out RaycastHit hit, Mathf.Infinity, WorldUtilityManager.instance.GetEnviroLayers()))
+                    TrackPosition(hit.point);
+
+                yield return null;
+            }
+
+            // With a target, keep facing it for the duration of the attack.
+            while (player.isPerformingAction && attackTarget != null)
+            {
+                TrackPosition(attackTarget.transform.position);
+                yield return null;
+            }
+        }
+
+        private void TrackPosition(Vector3 position)
+        {
+            Vector3 targetDirection = position - transform.position;
+            targetDirection.y = 0;
+            targetDirection.Normalize();
+
+            if (targetDirection == Vector3.zero)
+                return;
+
+            Quaternion targetRotation = Quaternion.LookRotation(targetDirection);
+            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, attackTrackingSpeed * Time.deltaTime);
         }
 
         public void CheckForTarget()
@@ -59,7 +95,8 @@ namespace DiabloLike.Gameplay
                 CharacterManager hoveredCharacter = hit.collider.GetComponent<CharacterManager>();
 
                 // The player has a collider on the same layer, and must never become its own target.
-                currentTarget = hoveredCharacter == character ? null : hoveredCharacter;
+                if (hoveredCharacter != null && hoveredCharacter != player)
+                    currentTarget = hoveredCharacter;
             }
             else
             {

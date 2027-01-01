@@ -15,6 +15,9 @@ namespace DiabloLike.Gameplay
         [HideInInspector] public CharacterCombatManager characterCombatManager;
         [HideInInspector] public CharacterAnimatorManager characterAnimatorManager;
 
+        [Header("Flags")]
+        public bool isPerformingAction = false;
+
         protected virtual void Awake()
         {
             navMeshAgent = GetComponentInChildren<NavMeshAgent>();
