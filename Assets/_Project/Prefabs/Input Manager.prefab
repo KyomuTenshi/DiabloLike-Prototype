@@ -47,3 +47,5 @@ MonoBehaviour:
   player: {fileID: 0}
   leftClick: 0
   movementPosition: {x: 0, y: 0, z: 0}
+  enableWASDMovement: 1
+  movementInput: {x: 0, y: 0}

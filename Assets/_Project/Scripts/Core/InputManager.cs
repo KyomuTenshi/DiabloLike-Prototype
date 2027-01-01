@@ -17,6 +17,11 @@ namespace DiabloLike.Core
         [Header("Movement Position")]
         [SerializeField] private Vector3 movementPosition;
 
+        [Header("WASD Input")]
+        [SerializeField] private bool enableWASDMovement = true;
+        [SerializeField] private Vector2 movementInput;
+        private bool isMovingWithWASD;
+
         private void Awake()
         {
             if (instance == null)
@@ -60,6 +65,9 @@ namespace DiabloLike.Core
 
                 // MOUSE INPUTS
                 playerControls.Player.LeftClick.performed += i => leftClick = true;
+
+                // WASD
+                playerControls.Player.WASD.performed += i => movementInput = i.ReadValue<Vector2>();
             }
 
             playerControls.Enable();
@@ -79,6 +87,7 @@ namespace DiabloLike.Core
         private void HandleInputActions()
         {
             HandleLeftClickAction();
+            HandleWASDMovement();
             // HandleRightClickAction
             // HandleFKeyAction
         }
@@ -102,6 +111,40 @@ namespace DiabloLike.Core
                 movementPosition = hit.point;
 
             player.playerLocomotionManager.MovePlayerToPosition(movementPosition);
+        }
+
+        private void HandleWASDMovement()
+        {
+            if (!enableWASDMovement || player == null)
+                return;
+
+            // When the WASD keys are released, stop once. Doing it every frame would cancel every left click.
+            if (movementInput.magnitude < 0.001f)
+            {
+                if (isMovingWithWASD)
+                {
+                    isMovingWithWASD = false;
+                    player.playerLocomotionManager.MovePlayerToPosition(player.transform.position);
+                }
+
+                return;
+            }
+
+            isMovingWithWASD = true;
+
+            // Get the camera's facing direction, but take into account the isometric view.
+            Vector3 camerasForwardDirection = Camera.main.transform.forward;
+            camerasForwardDirection.y = 0;
+            camerasForwardDirection.Normalize();
+
+            Vector3 camerasRightDirection = Camera.main.transform.right;
+            camerasRightDirection.y = 0;
+            camerasRightDirection.Normalize();
+
+            // Create a direction to move based on the camera's direction and your WASD key input.
+            Vector3 moveDirection = (camerasForwardDirection * movementInput.y) + (camerasRightDirection * movementInput.x);
+
+            player.playerLocomotionManager.MovePlayerToPosition(player.transform.position + moveDirection);
         }
 
         // A sphere to visualize where we clicked.
