@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 838810713066183873}
   - component: {fileID: 2014171074055868723}
   - component: {fileID: 3436396792013084743}
+  - component: {fileID: 464720227215755273}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -34,7 +35,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1738332030276099531}
-  - {fileID: 2135613424224150411}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!95 &886713944977736407
@@ -47,10 +47,10 @@ Animator:
   m_GameObject: {fileID: 1089205742591143772}
   m_Enabled: 1
   m_Avatar: {fileID: 9000000, guid: 76006afc90ad44ae8a44ac9a1d40487c, type: 3}
-  m_Controller: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: e3b7108f02de84596ab9172305c0a324, type: 2}
   m_CullingMode: 1
   m_UpdateMode: 0
-  m_ApplyRootMotion: 1
+  m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
   m_AnimatePhysics: 0
@@ -117,45 +117,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3a3b539fa1bed4ce8891f323b53b6cd7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DiabloLike.Gameplay.PlayerLocomotionManager
---- !u!1 &7545901832950592131
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2135613424224150411}
-  - component: {fileID: 257266717223796076}
-  m_Layer: 0
-  m_Name: Navmesh Agent
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2135613424224150411
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7545901832950592131}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 9132154902574623095}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!195 &257266717223796076
+--- !u!195 &464720227215755273
 NavMeshAgent:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7545901832950592131}
+  m_GameObject: {fileID: 1089205742591143772}
   m_Enabled: 1
   m_AgentTypeID: 0
   m_Radius: 0.5
