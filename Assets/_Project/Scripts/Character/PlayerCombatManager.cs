@@ -26,7 +26,13 @@ namespace DiabloLike.Gameplay
 
         protected override IEnumerator MoveToAttackTargetCoroutine(CharacterManager attackTarget)
         {
-            float minimumDistanceRequired = 1; // TODO: get this from the weapon being used.
+            WeaponItem mainHandWeapon = player.playerInventoryManager.mainWeapon;
+            float minimumDistanceRequired = 1;
+
+            // A longer weapon lets the character strike from further away.
+            if (mainHandWeapon != null)
+                minimumDistanceRequired += mainHandWeapon.addedRange;
+
             float distanceFromTarget = Vector3.Distance(
                 GetMyFrontFacingAttackPosition(attackTarget), GetAttackTargetFrontFacingPosition(attackTarget));
 

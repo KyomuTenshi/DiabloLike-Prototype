@@ -9,6 +9,7 @@ namespace DiabloLike.Gameplay
         [HideInInspector] public PlayerNetworkManager playerNetworkManager;
         [HideInInspector] public PlayerCombatManager playerCombatManager;
         [HideInInspector] public PlayerAnimatorManager playerAnimatorManager;
+        [HideInInspector] public PlayerInventoryManager playerInventoryManager;
 
         protected override void Awake()
         {
@@ -20,6 +21,7 @@ namespace DiabloLike.Gameplay
             playerNetworkManager = GetComponent<PlayerNetworkManager>();
             playerCombatManager = GetComponent<PlayerCombatManager>();
             playerAnimatorManager = GetComponent<PlayerAnimatorManager>();
+            playerInventoryManager = GetComponent<PlayerInventoryManager>();
         }
 
         protected override void Update()
